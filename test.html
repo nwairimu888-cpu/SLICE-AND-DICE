@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slice Dice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 1rem;
+        }
+        .nav-link {
+            transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #20c997;
+            transform: scale(1.05);
+        }
+        .product-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        /* Mobile menu specific styles */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hamburger-menu-btn.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger-menu-btn.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu-btn.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        .bar {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-gradient-to-r from-gray-900 to-gray-700 shadow-2xl sticky top-0 z-50">
+        <div class="container flex justify-between items-center py-4">
+            <a href="#home" class="text-2xl font-bold text-teal-400 hover:text-teal-300 transition-colors">SLICE DICE</a>
+            
+            <div class="flex items-center space-x-4">
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="nav-link text-gray-200 hover:text-teal-400">Home</a>
+                    <a href="#products" class="nav-link text-gray-200 hover:text-teal-400">Products</a>
+                    <a href="#about" class="nav-link text-gray-200 hover:text-teal-400">About</a>
+                    <a href="#contact" class="nav-link text-gray-200 hover:text-teal-400">Contact</a>
+                </nav>
+                <div class="relative hidden md:block">
+                    <input id="search-input-desktop" type="text" placeholder="Search items..." class="pl-10 pr-4 py-2 w-64 rounded-full border-2 border-gray-600 bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400 transition duration-300" />
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <button id="cart-button" class="relative bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block md:mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.701.702 1.701H18.5a.75.75 0 00.707-.707l.707-.707a.75.75 0 00-.707-.707H8.5L7 13zM10 20a1 1 0 100-2 1 1 0 000 2zM16 20a1 1 0 100-2 1 1 0 000 2z" />
+                    </svg>
+                    <span class="hidden md:inline-block">Cart</span>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </button>
+                <button id="hamburger-menu-button" class="md:hidden text-gray-300 hover:text-teal-400 transition duration-300 hamburger-menu-btn">
+                    <div class="space-y-1.5">
+                        <span class="block w-6 h-0.5 bg-white bar"></span>
+                        <span class="block w-6 h-0.5 bg-white bar"></span>
+                        <span class="block w-6 h-0.5 bg-white bar"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-gray-900 bg-opacity-95 text-center py-4 -translate-y-full opacity-0 pointer-events-none md:hidden">
+            <div class="relative w-full px-4 mb-4">
+                <input id="search-input-mobile" type="text" placeholder="Search items..." class="pl-10 pr-4 py-2 w-full rounded-full border-2 border-gray-600 bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400 transition duration-300" />
+                <svg class="absolute left-7 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <a href="#home" class="block py-2 text-lg nav-link text-gray-200 hover:text-teal-400 mobile-nav-link">Home</a>
+            <a href="#products" class="block py-2 text-lg nav-link text-gray-200 hover:text-teal-400 mobile-nav-link">Products</a>
+            <a href="#about" class="block py-2 text-lg nav-link text-gray-200 hover:text-teal-400 mobile-nav-link">About</a>
+            <a href="#contact" class="block py-2 text-lg nav-link text-gray-200 hover:text-teal-400 mobile-nav-link">Contact</a>
+        </div>
+    </header>
+
+    <section id="home-section" class="container py-8 hidden">
+        <div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-lg text-center">
+            <h2 class="text-2xl font-bold mb-6">Welcome to slice and dice 👋</h2>
+            <p class="mb-4">Please log in to get started with your name and location.</p>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="name" class="block text-left text-gray-700 font-semibold mb-2">Name</label>
+                    <input type="text" id="name" name="name" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="mb-6">
+                    <label for="location" class="block text-left text-gray-700 font-semibold mb-2">Location</label>
+                    <input type="text" id="location" name="location" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-300">Login</button>
+            </form>
+            <div class="text-center mt-6">
+                <button id="back-home" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition duration-300">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <main id="products-section" class="container py-8">
+        <h2 class="text-4xl font-extrabold text-center mb-10">Product provided</h2>
+        <div class="md:hidden flex justify-center mb-6">
+            <div class="relative w-full max-w-sm">
+                <input id="search-input-mobile-body" type="text" placeholder="Search items..." class="pl-10 pr-4 py-2 w-full rounded-full border-2 border-gray-600 bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-400 transition duration-300" />
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </div>
+        <p id="no-results-message" class="text-center text-gray-500 hidden mt-4">No products found matching your search. 😕</p>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Shirt (for men)" data-price="490.99">
+                <img src="website images/spoon.webp" alt="Product 1" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">spoon</h3>
+                <p class="text-gray-600 text-sm mb-4">Stainless Steel Cutlery, Spoons, Fork, Knife Dinner Set</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh490.99</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Men leather shoe" data-price="990.99">
+                <img src="website images/hotpot.jpg" alt="Product 2" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Hot pot</h3>
+                <p class="text-gray-600 text-sm mb-4">Hot Pot Food warmers carresoles.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh990.99</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Gold Watch" data-price="199.99">
+                <img src="website images/storage cans .jpg" alt="Product 3" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">storage cans</h3>
+                <p class="text-gray-600 text-sm mb-4">Storage cans Large and tight Rid and a bud.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh199.99</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Men hat" data-price="750.50">
+                <img src="website images/oven gas.jpg" alt="Product 4" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Electric oven gas</h3>
+                <p class="text-gray-600 text-sm mb-4">Electric oven gas with a easy clean interior and a dedicated high-power work burner</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh750.50</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Men coat" data-price="1550.50">
+                <img src="website images/serving dishes.jpg" alt="Product 5" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Serving Dishes</h3>
+                <p class="text-gray-600 text-sm mb-4">serving dishes large and has a manual portable heater</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh1550.50</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:scale-105" data-name="Leather belt" data-price="750.50">
+                <img src="website images/rack.jpg" alt="Product 6" class="rounded-lg mb-4 w-full h-48 object-cover">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Sink rack</h3>
+                <p class="text-gray-600 text-sm mb-4">Coated to avoid rust.</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-xl font-bold text-gray-900">Ksh750.50</span>
+                    <button class="add-to-cart bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-300 text-sm font-medium">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <section id="about-section" class="container py-8 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-4">About Our Products</h2>
+            <p class="text-gray-700 leading-relaxed">
+               At SLICE ADN DICE, we believe the kitchen is the heart of the home. It's more than just a place to cook; it’s where memories are made, stories are shared, and the aroma of a delicious meal brings everyone together. Our journey began with a simple idea: to provide home cooks and professional chefs alike with high-quality kitchenware that combines durability, functionality, and beautiful design
+            </p>
+        </div>
+        <div class="text-center mt-6">
+            <button id="back-about" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition duration-300">Back</button>
+        </div>
+    </section>
+
+    <section id="contact-section" class="container py-8 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+            <p class="text-gray-700">For any inquiries, please reach out to us:</p>
+            <ul class="mt-4 space-y-2 text-gray-700">
+                <li><strong>Email:</strong> <a href="mailto:info@mainaenterprises.com" class="text-blue-600 hover:underline">info@mainaenterprises.com</a></li>
+                <li><strong>Phone:</strong> +254 7XX XXX XXX</li>
+            </ul>
+        </div>
+        <div class="text-center mt-6">
+            <button id="back-contact" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 transition duration-300">Back</button>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden justify-end z-50">
+        <div class="bg-white w-full max-w-sm p-6 overflow-y-auto transform transition-transform duration-300 translate-x-full" id="cart-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold">Your Cart</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="cart-items">
+                <p class="text-gray-500 text-center" id="empty-cart-message">Your cart is empty.</p>
+            </div>
+            <div id="cart-summary" class="mt-4 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-bold">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold text-blue-600">Ksh0.00</span>
+                </div>
+                <button id="pay-now-button" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition duration-300 font-semibold shadow-md">
+                    Pay Now
+                </button>
+            </div>
+            <div id="payment-methods" class="hidden mt-4 pt-4 border-t border-gray-200">
+                <h4 class="text-lg font-bold mb-2">Choose a Payment Method</h4>
+                <div class="space-y-2">
+                    <button id="mpesa-button" class="payment-button w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition duration-300">
+                        M-Pesa
+                    </button>
+                    <button class="payment-button w-full bg-gray-500 text-white py-2 rounded-lg hover:bg-gray-600 transition duration-300">
+                        Bank Transfer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white py-8 mt-10">
+        <div class="container text-center">
+            <p>&copy; #Slice Dice. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        const cartButton = document.getElementById('cart-button');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCartButton = document.getElementById('close-cart');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCountSpan = document.getElementById('cart-count');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartTotalSpan = document.getElementById('cart-total');
+        const payNowButton = document.getElementById('pay-now-button');
+        const paymentMethodsContainer = document.getElementById('payment-methods');
+        const mpesaButton = document.getElementById('mpesa-button');
+
+        let cart = [];
+
+        const searchInputDesktop = document.getElementById('search-input-desktop');
+        const searchInputMobile = document.getElementById('search-input-mobile');
+        const searchInputMobileBody = document.getElementById('search-input-mobile-body');
+        const productCards = document.querySelectorAll('.product-card');
+        const noResultsMessage = document.getElementById('no-results-message');
+
+        function setupSearch(inputElement) {
+            inputElement.addEventListener('input', () => {
+                const searchTerm = inputElement.value.toLowerCase();
+                let productsFound = false;
+
+                productCards.forEach(card => {
+                    const productName = card.querySelector('h3').textContent.toLowerCase();
+                    if (productName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        productsFound = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (productsFound) {
+                    noResultsMessage.classList.add('hidden');
+                } else {
+                    noResultsMessage.classList.remove('hidden');
+                }
+            });
+        }
+        
+        if (searchInputDesktop) {
+            setupSearch(searchInputDesktop);
+        }
+        if (searchInputMobile) {
+            setupSearch(searchInputMobile);
+        }
+        if (searchInputMobileBody) {
+            setupSearch(searchInputMobileBody);
+        }
+
+        function calculateTotal() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalSpan.textContent = `Ksh${total.toFixed(2)}`;
+        }
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                document.getElementById('cart-summary').style.display = 'none';
+                paymentMethodsContainer.classList.add('hidden');
+            } else {
+                emptyCartMessage.style.display = 'none';
+                document.getElementById('cart-summary').style.display = 'block';
+                cart.forEach((item, index) => {
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.classList.add('bg-gray-100', 'p-4', 'rounded-lg', 'mb-2', 'flex', 'justify-between', 'items-center');
+                    cartItemElement.innerHTML = `
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-gray-600">Ksh${item.price.toFixed(2)}</p>
+                        </div>
+                        <button class="remove-from-cart text-red-500 hover:text-red-700" data-index="${index}">Remove</button>
+                    `;
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+            }
+            cartCountSpan.textContent = cart.length;
+            calculateTotal();
+        }
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const productCard = event.target.closest('.product-card');
+                const productName = productCard.querySelector('h3').textContent;
+                const productPrice = parseFloat(productCard.dataset.price);
+                cart.push({ name: productName, price: productPrice });
+                renderCart();
+                alert(`${productName} added to cart!`);
+            });
+        });
+
+        cartButton.addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+            cartModal.classList.add('flex');
+            document.getElementById('cart-content').classList.remove('translate-x-full');
+            paymentMethodsContainer.classList.add('hidden');
+        });
+
+        closeCartButton.addEventListener('click', () => {
+            document.getElementById('cart-content').classList.add('translate-x-full');
+            setTimeout(() => {
+                cartModal.classList.add('hidden');
+                cartModal.classList.remove('flex');
+            }, 300);
+        });
+
+        cartItemsContainer.addEventListener('click', (event) => {
+            if (event.target.classList.contains('remove-from-cart')) {
+                const itemIndex = event.target.dataset.index;
+                cart.splice(itemIndex, 1);
+                renderCart();
+            }
+        });
+
+        payNowButton.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert("Your cart is empty. Please add items before proceeding to checkout.");
+                return;
+            }
+            paymentMethodsContainer.classList.remove('hidden');
+        });
+
+        mpesaButton.addEventListener('click', async () => {
+            if (cart.length === 0) {
+                alert("Your cart is empty. Please add items before proceeding to checkout.");
+                return;
+            }
+
+            const phoneNumber = prompt("Please enter your M-Pesa phone number (e.g., 2547XXXXXXXX):");
+            if (!phoneNumber || phoneNumber.length !== 12 || !phoneNumber.startsWith('254')) {
+                alert("Invalid phone number. Please enter a valid 12-digit number starting with '254'.");
+                return;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+            const data = {
+                phone_number: phoneNumber,
+                amount: totalAmount.toFixed(2)
+            };
+            
+            alert("Processing your M-Pesa payment. Please check your phone for the M-Pesa prompt.");
+            try {
+                const response = await fetch('http://127.0.0.1:5000/stk_push', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                const result = await response.json();
+                console.log(result);
+
+                if (response.ok) {
+                    alert("STK Push request sent successfully! Please check your phone for the M-Pesa prompt.");
+                } else {
+                    alert("Failed to initiate M-Pesa payment. " + (result.message || "An unknown error occurred."));
+                }
+            } catch (error) {
+                alert("An error occurred. Please try again later.");
+                console.error("Network or server error:", error);
+            }
+        });
+
+        document.querySelectorAll('.payment-button').forEach(button => {
+            if (button.id !== 'mpesa-button') {
+                button.addEventListener('click', () => {
+                    const method = button.textContent.trim();
+                    alert(`You have selected the ${method} method. This is a placeholder for future payment integration.`);
+                });
+            }
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const location = document.getElementById('location').value;
+
+            if (name && location) {
+                alert(`Welcome, ${name} from ${location}! You are now logged in.`);
+                showSection(productsSection);
+            } else {
+                alert('Please enter both your name and location to log in.');
+            }
+        });
+
+        const hamburgerMenuButton = document.getElementById('hamburger-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        hamburgerMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('-translate-y-full');
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('pointer-events-none');
+            hamburgerMenuButton.classList.toggle('active');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-y-full');
+                mobileMenu.classList.add('opacity-0');
+                mobileMenu.classList.add('pointer-events-none');
+                hamburgerMenuButton.classList.remove('active');
+            });
+        });
+
+        const navLinks = document.querySelectorAll('header nav a');
+        const homeSection = document.getElementById('home-section');
+        const productsSection = document.getElementById('products-section');
+        const aboutSection = document.getElementById('about-section');
+        const contactSection = document.getElementById('contact-section');
+        const backButtons = document.querySelectorAll('[id^="back-"]');
+
+        function hideAllSections() {
+            homeSection.classList.add('hidden');
+            productsSection.classList.add('hidden');
+            aboutSection.classList.add('hidden');
+            contactSection.classList.add('hidden');
+        }
+
+        function showSection(section) {
+            hideAllSections();
+            section.classList.remove('hidden');
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1) + '-section';
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    showSection(targetSection);
+                } else {
+                    if (link.getAttribute('href') === '#products') {
+                        showSection(productsSection);
+                    }
+                }
+            });
+        });
+
+        backButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                showSection(productsSection);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection(homeSection);
+            renderCart();
+        });
+    </script>
+</body>
+</html>
